@@ -103,11 +103,20 @@ frontend/
 Dockerfile, docker-compose.yml
 ```
 
-## Testes
+## Testes e qualidade de código
 
 ```bash
 cd frontend
 npm test
+```
+
+No backend, o [ruff](https://docs.astral.sh/ruff/) formata e verifica o código Python (inclusive as docstrings, no estilo Google):
+
+```bash
+cd backend
+make install   # dependências + ruff
+make format    # formata o código
+make lint      # só verifica, sem alterar nada
 ```
 
 ## Licença

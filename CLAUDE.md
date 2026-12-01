@@ -22,8 +22,13 @@ Backend (`backend/`, Python 3.10+, **requires Java 8+** for MPXJ):
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8081   # GET /api/health should report "ready": true
+uvicorn app.main:app --reload --port 8081   # GET /api/health should report "ready": true (or: make run)
+make install                                # requirements-dev.txt (adds ruff)
+make format                                 # ruff: sort imports + format
+make lint                                   # ruff check (incl. docstrings) + format --check, no changes
 ```
+
+The Makefile uses `backend/.venv/bin/python` when it exists, otherwise `python3`; override with `make lint PYTHON=...`. Ruff config is in `backend/pyproject.toml`.
 
 Whole app: `docker compose up --build` → http://localhost:8081 (multi-stage: Node builds `frontend/dist`, Python + JRE serves API and static files).
 
@@ -47,6 +52,7 @@ Excel export (`lib/excel.ts`, exceljs loaded via dynamic import) maps task level
 
 ## Conventions
 
+- Python: every module, class and function (private ones included) has a Google-style docstring written in Portuguese (`Args:`, `Returns:`, `Raises:`, `Yields:`); ruff's `D` rules with `convention = "google"` enforce it. Everything else in Python — identifiers, comments, log messages, internal file names — is in English; only user-facing `ConversionError` messages are pt-BR. Run `make format` and `make lint` after editing the backend.
 - TypeScript with `erasableSyntaxOnly` and `verbatimModuleSyntax` (no enums/namespaces/parameter properties; use `import type`).
 - Tailwind v4: design tokens are CSS variables in `src/index.css` (light + `.dark`), used as `bg-(--token)`; dark mode is the `.dark` class set by `state/theme.ts`.
 - oxlint's react-refresh rule: component files export only components — shared constants/hooks live in separate modules (`styles.ts`, `columns.ts`, `useView.ts`).
