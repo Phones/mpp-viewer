@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-st-todo: var(--st-todo);
+  --color-st-progress: var(--st-progress);
+  --color-st-done: var(--st-done);
+  --color-st-late: var(--st-late);
+}
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --muted: #f9fafb;
+  --hover: #f3f4f6;
+  --line: #e7e8ec;
+  --line-strong: #d4d6dc;
+  --fg: #111827;
+  --fg-muted: #4b5563;
+  --fg-subtle: #9ca3af;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-fg: #ffffff;
+  --accent-soft: #eef2ff;
+
+  --st-todo: #9ca3af;
+  --st-progress: #3b82f6;
+  --st-done: #10b981;
+  --st-late: #ef4444;
+
+  --bar-track: #c7d2fe;
+  --bar-progress: #6366f1;
+  --bar-critical-track: #fecdd3;
+  --bar-critical-progress: #e11d48;
+  --bar-summary: #334155;
+  --milestone: #1e293b;
+  --link: #a1a7b3;
+  --link-active: #4f46e5;
+  --today: #f43f5e;
+  --weekend: rgba(15, 23, 42, 0.035);
+  --row-selected: #eef2ff;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0c0e13;
+  --surface: #12151b;
+  --muted: #161a21;
+  --hover: #1b1f27;
+  --line: #252a34;
+  --line-strong: #333a46;
+  --fg: #e6e8ec;
+  --fg-muted: #a3a9b5;
+  --fg-subtle: #6b7280;
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-fg: #0c0e13;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+
+  --st-todo: #6b7280;
+  --st-progress: #60a5fa;
+  --st-done: #34d399;
+  --st-late: #f87171;
+
+  --bar-track: rgba(129, 140, 248, 0.32);
+  --bar-progress: #818cf8;
+  --bar-critical-track: rgba(251, 113, 133, 0.3);
+  --bar-critical-progress: #fb7185;
+  --bar-summary: #cbd5e1;
+  --milestone: #e2e8f0;
+  --link: #4b5363;
+  --link-active: #a5b4fc;
+  --today: #fb7185;
+  --weekend: rgba(255, 255, 255, 0.025);
+  --row-selected: rgba(129, 140, 248, 0.12);
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+/* The grid pane follows the Gantt's vertical scroll, so it hides its own vertical bar. */
+.scroll-y-hidden {
+  overflow-y: hidden;
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+.dark input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+.animate-toast {
+  animation: toast-in 0.18s ease-out;
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+}
+.animate-panel {
+  animation: panel-in 0.16s ease-out;
+}

@@ -1,0 +1,10 @@
+**/node_modules
+frontend/dist
+backend/.venv
+**/__pycache__
+.git
+.env
+.env.*
+.ai-jail
+.claude
+*.mpp

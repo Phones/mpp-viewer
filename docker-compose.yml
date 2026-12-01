@@ -1,0 +1,9 @@
+services:
+  mpp-viewer:
+    build: .
+    ports:
+      - "8081:8081"
+    environment:
+      MAX_UPLOAD_MB: "100"
+      # JVM_ARGS: "-Xmx2g"   # aumente se for abrir arquivos muito grandes
+    restart: unless-stopped
